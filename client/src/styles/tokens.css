@@ -1,0 +1,189 @@
+/*
+ * Design tokens: the single source of every color, font, radius and shadow in the app.
+ * Components never hard-code a color; they use the Tailwind names declared at the
+ * bottom of this file (for example `bg-surface` or `text-muted`), which point at the
+ * variables below. The dark theme only swaps the variable values, so every screen
+ * follows automatically.
+ *
+ * The palette: a deep teal as the brand color (point P, buttons, links), one warm coral
+ * accent (point Q and the highlighted point in the brand art), plum for the result R,
+ * on a warm paper-white background. Every text color meets the WCAG AA contrast ratio
+ * (4.5 : 1) on the surfaces it is used on, in both themes.
+ */
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces, from the page background up to raised cards */
+  --oc-bg: #f6f5f1;
+  --oc-surface: #ffffff;
+  --oc-sunken: #efede7;
+  --oc-line: #e2dfd6;
+  --oc-line-strong: #bdb8aa;
+
+  /* Text */
+  --oc-ink: #14201f;
+  --oc-ink-soft: #35433f;
+  --oc-muted: #5a6560;
+
+  /* Brand color, used for the main action and for point P */
+  --oc-primary: #0b6e69;
+  --oc-primary-hover: #075753;
+  --oc-primary-ink: #ffffff;
+  --oc-primary-soft: #ddefec;
+
+  /* The single accent: readable coral for text, and a bright coral for decoration only
+     (the dot in the logo, the highlighted point in the brand art). */
+  --oc-accent: #ad4418;
+  --oc-accent-soft: #fbe8dc;
+  --oc-accent-bright: #f08a4b;
+
+  /* The three roles a point can play in a calculation */
+  --oc-point-p: #0b6e69;
+  --oc-point-p-soft: #ddefec;
+  --oc-point-q: #ad4418;
+  --oc-point-q-soft: #fbe8dc;
+  --oc-point-r: #7a3b9a;
+  --oc-point-r-soft: #f1e6f7;
+
+  /* Feedback */
+  --oc-success: #2e7520;
+  --oc-success-soft: #e6f2df;
+  --oc-danger: #b91c25;
+  --oc-danger-soft: #fbe9e9;
+  --oc-warning: #855800;
+  --oc-warning-soft: #fbf0d6;
+
+  /* Dims the page behind dialogs and the guided tour. Always dark, in both themes. */
+  --oc-scrim: rgb(8 20 19 / 0.55);
+
+  /* Depth */
+  --oc-shadow-card: 0 1px 2px rgb(20 32 31 / 0.05), 0 6px 20px rgb(20 32 31 / 0.06);
+  --oc-shadow-pop: 0 4px 12px rgb(20 32 31 / 0.1), 0 16px 40px rgb(20 32 31 / 0.12);
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --oc-bg: #0c1413;
+  --oc-surface: #131e1d;
+  --oc-sunken: #0f1817;
+  --oc-line: #233533;
+  --oc-line-strong: #3f5a56;
+
+  --oc-ink: #e8efed;
+  --oc-ink-soft: #c3d0cc;
+  --oc-muted: #95a6a1;
+
+  --oc-primary: #5cc8bf;
+  --oc-primary-hover: #82d8d0;
+  --oc-primary-ink: #0c1413;
+  --oc-primary-soft: #133533;
+
+  --oc-accent: #f2935c;
+  --oc-accent-soft: #3a2214;
+  --oc-accent-bright: #f2935c;
+
+  --oc-point-p: #5cc8bf;
+  --oc-point-p-soft: #133533;
+  --oc-point-q: #f2935c;
+  --oc-point-q-soft: #3a2214;
+  --oc-point-r: #c79be3;
+  --oc-point-r-soft: #2c1d38;
+
+  --oc-success: #8fd46f;
+  --oc-success-soft: #182c12;
+  --oc-danger: #ff8f8f;
+  --oc-danger-soft: #3a1518;
+  --oc-warning: #e9c25a;
+  --oc-warning-soft: #33280d;
+
+  --oc-scrim: rgb(0 0 0 / 0.68);
+
+  --oc-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 20px rgb(0 0 0 / 0.25);
+  --oc-shadow-pop: 0 4px 12px rgb(0 0 0 / 0.5), 0 16px 40px rgb(0 0 0 / 0.45);
+}
+
+/* ---------- Tailwind names ---------- */
+
+/* Remove Tailwind's built-in palette so only the tokens above can be used. */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--oc-bg);
+  --color-surface: var(--oc-surface);
+  --color-sunken: var(--oc-sunken);
+  --color-line: var(--oc-line);
+  --color-line-strong: var(--oc-line-strong);
+
+  --color-ink: var(--oc-ink);
+  --color-ink-soft: var(--oc-ink-soft);
+  --color-muted: var(--oc-muted);
+
+  --color-primary: var(--oc-primary);
+  --color-primary-hover: var(--oc-primary-hover);
+  --color-primary-ink: var(--oc-primary-ink);
+  --color-primary-soft: var(--oc-primary-soft);
+
+  --color-accent: var(--oc-accent);
+  --color-accent-soft: var(--oc-accent-soft);
+  --color-accent-bright: var(--oc-accent-bright);
+
+  --color-point-p: var(--oc-point-p);
+  --color-point-p-soft: var(--oc-point-p-soft);
+  --color-point-q: var(--oc-point-q);
+  --color-point-q-soft: var(--oc-point-q-soft);
+  --color-point-r: var(--oc-point-r);
+  --color-point-r-soft: var(--oc-point-r-soft);
+
+  --color-success: var(--oc-success);
+  --color-success-soft: var(--oc-success-soft);
+  --color-danger: var(--oc-danger);
+  --color-danger-soft: var(--oc-danger-soft);
+  --color-warning: var(--oc-warning);
+  --color-warning-soft: var(--oc-warning-soft);
+
+  --color-scrim: var(--oc-scrim);
+
+  --shadow-card: var(--oc-shadow-card);
+  --shadow-pop: var(--oc-shadow-pop);
+}
+
+@theme {
+  /* Fonts: all three are bundled with the app, so nothing is fetched from another site.
+     Fraunces (a soft serif) gives page titles their own voice, Instrument Sans keeps
+     body text clean, and JetBrains Mono lines up the numbers in every calculation. */
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Small print (hints, notes, table numbers): 13px at the default text size. Every size
+     is in rem, so the whole interface grows with the "Text size" setting. */
+  --text-note: 0.8125rem;
+  --text-note--line-height: 1.4;
+
+  /* Spacing: every gap and padding is a multiple of 0.25rem (4px at the default size). */
+  --spacing: 0.25rem;
+
+  /* Corner radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/* ---------- Text size setting ---------- */
+/* Percentages of the browser's own default, so a larger default in the browser still counts. */
+:root[data-text-size='small'] {
+  font-size: 87.5%;
+}
+:root[data-text-size='large'] {
+  font-size: 112.5%;
+}
+:root[data-text-size='larger'] {
+  font-size: 125%;
+}
